@@ -1,1 +1,538 @@
 
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>관계대명사 탐험대 | English Grammar</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Jua&family=Noto+Sans+KR:wght@400;500;700;800&display=swap');
+
+:root {
+  --pink:#ffdce8;
+  --purple:#e8dfff;
+  --blue:#dceeff;
+  --mint:#dff5eb;
+  --yellow:#fff1c9;
+  --ink:#45425d;
+  --main:#8975c9;
+}
+
+* { box-sizing:border-box; }
+
+body {
+  margin:0;
+  background:#faf8ff;
+  color:var(--ink);
+  font-family:'Noto Sans KR',sans-serif;
+}
+
+header {
+  text-align:center;
+  padding:38px 15px 28px;
+  background:linear-gradient(130deg,#fce4ed,#e8e3ff,#e1f2ff);
+}
+
+header .emoji { font-size:42px; }
+
+h1 {
+  font-family:'Jua',sans-serif;
+  font-size:35px;
+  margin:10px 0;
+}
+
+header p { margin:0; color:#716c88; }
+
+.container {
+  max-width:760px;
+  margin:25px auto;
+  padding:0 16px 45px;
+}
+
+.card {
+  background:white;
+  padding:25px;
+  margin-bottom:20px;
+  border-radius:22px;
+  box-shadow:0 5px 20px #7868a515;
+}
+
+h2 {
+  font-family:'Jua',sans-serif;
+  font-size:24px;
+  margin-top:0;
+}
+
+.tag {
+  display:inline-block;
+  padding:5px 13px;
+  border-radius:20px;
+  background:var(--purple);
+  font-size:13px;
+  margin-bottom:12px;
+  font-weight:bold;
+}
+
+.rule {
+  display:flex;
+  gap:15px;
+  align-items:center;
+  padding:15px;
+  border-radius:16px;
+  margin:12px 0;
+}
+
+.rule .symbol { font-size:30px; }
+.rule strong { font-size:20px; }
+.who { background:#ffeaf0; }
+.that { background:#e9f2ff; }
+
+.example {
+  background:#f8f6ff;
+  padding:15px;
+  border-radius:14px;
+  margin:10px 0;
+  line-height:1.8;
+}
+
+.highlight {
+  color:#8567c5;
+  font-weight:800;
+}
+
+.tip {
+  background:#fff5d9;
+  padding:15px;
+  border-radius:13px;
+  line-height:1.7;
+  font-size:14px;
+}
+
+.progress-wrap {
+  background:#eeeaf7;
+  height:9px;
+  border-radius:20px;
+  overflow:hidden;
+  margin:12px 0 20px;
+}
+
+.progress {
+  height:100%;
+  width:0;
+  background:linear-gradient(90deg,#e9a9cb,#9d91dd);
+  transition:.3s;
+}
+
+.question-top {
+  display:flex;
+  justify-content:space-between;
+  font-size:14px;
+  color:#8c83a5;
+  font-weight:bold;
+}
+
+.question {
+  font-size:21px;
+  line-height:1.7;
+  margin:20px 0;
+  font-weight:800;
+}
+
+.options {
+  display:grid;
+  gap:10px;
+}
+
+.option {
+  border:2px solid #eeeaf5;
+  background:white;
+  padding:14px 16px;
+  border-radius:14px;
+  font-size:16px;
+  text-align:left;
+  cursor:pointer;
+  color:var(--ink);
+  transition:.2s;
+  font-family:inherit;
+}
+
+.option:hover:not(:disabled) {
+  background:#f6f1ff;
+  border-color:#b9a8e8;
+}
+
+.option.correct {
+  background:#e3f6eb;
+  border-color:#80cba2;
+}
+
+.option.wrong {
+  background:#ffe9ed;
+  border-color:#efa0b0;
+}
+
+.option:disabled { cursor:default; }
+
+.feedback {
+  display:none;
+  margin-top:18px;
+  padding:17px;
+  border-radius:15px;
+  line-height:1.7;
+}
+
+.feedback.show { display:block; }
+.feedback.good { background:#e8f7ee; }
+.feedback.bad { background:#fff0f1; }
+
+.feedback strong { font-size:17px; }
+
+.btn {
+  background:#9380ce;
+  color:white;
+  border:0;
+  padding:13px 27px;
+  border-radius:30px;
+  font-size:16px;
+  font-weight:bold;
+  cursor:pointer;
+  font-family:inherit;
+  margin-top:18px;
+}
+
+.btn:hover { background:#7d68bd; }
+
+.center { text-align:center; }
+
+#result { display:none; }
+
+.score {
+  font-family:'Jua',sans-serif;
+  font-size:58px;
+  color:#9278ce;
+  margin:15px;
+}
+
+.result-message {
+  background:#f7f2ff;
+  padding:20px;
+  border-radius:16px;
+  line-height:1.8;
+}
+
+footer {
+  text-align:center;
+  color:#aaa1b8;
+  font-size:12px;
+  padding:20px;
+}
+
+@media(max-width:480px) {
+  h1 { font-size:28px; }
+  .card { padding:20px; }
+  .question { font-size:19px; }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="emoji">🌷📚✨</div>
+  <h1>관계대명사 탐험대!</h1>
+  <p>WHO와 THAT을 찾아 떠나는 문법 여행</p>
+</header>
+
+<main class="container">
+
+<section class="card">
+  <span class="tag">STEP 01 · LEARN</span>
+  <h2>🌟 관계대명사란?</h2>
+  <p>
+    관계대명사는 앞에 나온 명사에 대해
+    더 자세히 설명해 주는 말이야.
+  </p>
+  <div class="example">
+    I know a girl <span class="highlight">who</span> likes music.<br>
+    나는 음악을 좋아하는 소녀를 알아.
+  </div>
+  <p>
+    여기서 <b>who likes music</b>은
+    앞에 나온 <b>a girl</b>을 설명하고 있어!
+  </p>
+</section>
+
+<section class="card">
+  <span class="tag">STEP 02 · GRAMMAR</span>
+  <h2>💡 WHO와 THAT의 차이</h2>
+
+  <div class="rule who">
+    <div class="symbol">👧</div>
+    <div>
+      <strong>WHO</strong>
+      <p>사람을 설명할 때 사용해.</p>
+      <small>사람 → WHO</small>
+    </div>
+  </div>
+
+  <div class="rule that">
+    <div class="symbol">🐶📦</div>
+    <div>
+      <strong>THAT</strong>
+      <p>사물이나 동물을 설명할 때 사용해.</p>
+      <small>사물·동물 → THAT</small>
+    </div>
+  </div>
+
+  <div class="tip">
+    💡 <b>기억해!</b><br>
+    관계대명사 앞에 있는 명사를 선행사라고 해.
+    선행사가 사람인지, 사물이나 동물인지 확인하면 돼!
+    <br><br>
+    ※ 실제 영어에서는 사람을 설명할 때도 that을
+    사용할 수 있어. 이번 학습에서는 기본 구분인
+    사람은 who, 사물과 동물은 that을 연습해 보자.
+  </div>
+</section>
+
+<section class="card">
+  <span class="tag">STEP 03 · EXAMPLES</span>
+  <h2>📝 예문으로 알아보기</h2>
+
+  <div class="example">
+    👦 I have a friend <b class="highlight">who</b> plays soccer.<br>
+    나는 축구를 하는 친구가 있어.
+    <br><small>→ a friend는 사람!</small>
+  </div>
+
+  <div class="example">
+    🐱 I like the cat <b class="highlight">that</b> has blue eyes.<br>
+    나는 파란 눈을 가진 고양이를 좋아해.
+    <br><small>→ the cat은 동물!</small>
+  </div>
+
+  <div class="example">
+    📖 This is a book <b class="highlight">that</b> I like.<br>
+    이것은 내가 좋아하는 책이야.
+    <br><small>→ a book은 사물!</small>
+  </div>
+
+  <div class="example">
+    👩 The teacher <b class="highlight">who</b> teaches English is kind.<br>
+    영어를 가르치는 선생님은 친절해.
+    <br><small>→ The teacher는 사람!</small>
+  </div>
+</section>
+
+<section class="card" id="quiz">
+  <span class="tag">STEP 04 · QUIZ TIME</span>
+  <h2>🎯 실력을 확인해 보자!</h2>
+  <p>문장을 읽고 빈칸에 들어갈 알맞은 말을 골라 봐!</p>
+
+  <div class="question-top">
+    <span id="number">QUESTION 1 / 10</span>
+    <span id="scoreNow">현재 점수: 0점</span>
+  </div>
+
+  <div class="progress-wrap">
+    <div class="progress" id="progress"></div>
+  </div>
+
+  <div class="question" id="question"></div>
+  <div class="options" id="options"></div>
+
+  <div class="feedback" id="feedback">
+    <strong id="feedbackTitle"></strong>
+    <p id="feedbackText"></p>
+  </div>
+
+  <div class="center">
+    <button class="btn" id="nextBtn" style="display:none"
+      onclick="nextQuestion()">다음 문제 →</button>
+  </div>
+</section>
+
+<section class="card center" id="result">
+  <div style="font-size:48px">🎉🌸🏆</div>
+  <h2>탐험 완료!</h2>
+  <div class="score" id="finalScore">100점</div>
+  <h3 id="finalCount"></h3>
+  <div class="result-message" id="resultMessage"></div>
+  <button class="btn" onclick="restart()">다시 도전하기 ↻</button>
+</section>
+
+</main>
+
+<footer>
+  English Grammar Adventure 🌷 · WHO & THAT
+</footer>
+
+<script>
+const questions = [
+  {
+    q:"I know a boy _____ can swim very well.",
+    a:["which","who","where","what","when"],
+    c:1,
+    e:"a boy는 사람을 나타내는 말이야. 사람을 설명할 때는 who를 사용해!"
+  },
+  {
+    q:"This is a dog _____ has a long tail.",
+    a:["who","when","that","where","what"],
+    c:2,
+    e:"a dog는 동물이야. 동물을 설명할 때는 that을 사용해!"
+  },
+  {
+    q:"She has a friend _____ speaks English.",
+    a:["that","where","when","who","what"],
+    c:3,
+    e:"a friend는 사람을 나타내는 말이야. 따라서 who가 정답이야!"
+  },
+  {
+    q:"I like the book _____ is on the desk.",
+    a:["who","what","where","when","that"],
+    c:4,
+    e:"the book은 사물이야. 사물을 설명할 때는 that을 사용해!"
+  },
+  {
+    q:"The girl _____ sings well is my sister.",
+    a:["who","where","when","what","which"],
+    c:0,
+    e:"The girl은 사람을 나타내므로 who가 알맞아!"
+  },
+  {
+    q:"Look at the bird _____ is flying.",
+    a:["who","that","when","where","what"],
+    c:1,
+    e:"the bird는 동물이야. 동물을 설명하는 관계대명사 that을 선택해!"
+  },
+  {
+    q:"I have a computer _____ is very fast.",
+    a:["who","where","that","when","what"],
+    c:2,
+    e:"a computer는 사물이야. 사물을 설명하므로 that이 정답이야!"
+  },
+  {
+    q:"The man _____ lives next door is a doctor.",
+    a:["where","when","what","who","which"],
+    c:3,
+    e:"The man은 사람을 나타내는 말이야. 사람을 설명할 때는 who를 사용해!"
+  },
+  {
+    q:"This is a toy _____ makes music.",
+    a:["who","where","when","what","that"],
+    c:4,
+    e:"a toy는 사물이야. 사물을 설명하므로 that이 정답이야!"
+  },
+  {
+    q:"My mother likes the cat _____ sleeps on the sofa.",
+    a:["that","who","where","when","what"],
+    c:0,
+    e:"the cat은 동물이야. 동물을 설명할 때는 that을 사용해!"
+  }
+];
+
+let current = 0;
+let score = 0;
+let answered = false;
+
+const $ = id => document.getElementById(id);
+
+function renderQuestion() {
+  answered = false;
+  const q = questions[current];
+
+  $("number").textContent = `QUESTION ${current+1} / 10`;
+  $("scoreNow").textContent = `현재 점수: ${score}점`;
+  $("progress").style.width = `${current*10}%`;
+  $("question").textContent = q.q;
+  $("options").innerHTML = "";
+  $("feedback").className = "feedback";
+  $("nextBtn").style.display = "none";
+
+  q.a.forEach((option,index) => {
+    const btn = document.createElement("button");
+    btn.className = "option";
+    btn.textContent = `${index+1}. ${option}`;
+    btn.onclick = () => selectAnswer(index);
+    $("options").appendChild(btn);
+  });
+}
+
+function selectAnswer(index) {
+  if(answered) return;
+  answered = true;
+
+  const q = questions[current];
+  const buttons = $("options").children;
+  const correct = index === q.c;
+
+  if(correct) score += 10;
+
+  Array.from(buttons).forEach((btn,i) => {
+    btn.disabled = true;
+    if(i === q.c) btn.classList.add("correct");
+    if(i === index && !correct) btn.classList.add("wrong");
+  });
+
+  $("feedback").className =
+    "feedback show " + (correct ? "good" : "bad");
+
+  $("feedbackTitle").textContent =
+    correct ? "🎉 정답이야! 정말 잘했어!" : "💡 아쉽지만 다시 기억해 보자!";
+
+  $("feedbackText").innerHTML =
+    `<b>정답: ${q.a[q.c]}</b><br>${q.e}`;
+
+  $("scoreNow").textContent = `현재 점수: ${score}점`;
+  $("nextBtn").textContent =
+    current === 9 ? "결과 확인하기 🏆" : "다음 문제 →";
+  $("nextBtn").style.display = "inline-block";
+}
+
+function nextQuestion() {
+  if(current < 9) {
+    current++;
+    renderQuestion();
+  } else {
+    showResult();
+  }
+}
+
+function showResult() {
+  $("quiz").style.display = "none";
+  $("result").style.display = "block";
+  $("progress").style.width = "100%";
+
+  $("finalScore").textContent = `${score}점`;
+  $("finalCount").textContent =
+    `10문제 중 ${score/10}문제 정답!`;
+
+  let message = "";
+
+  if(score === 100) {
+    message = "완벽해! 🌟<br>WHO와 THAT의 차이를 완벽하게 이해했어!";
+  } else if(score >= 70) {
+    message = "정말 잘했어! 💕<br>조금만 더 연습하면 완벽해질 거야!";
+  } else if(score >= 40) {
+    message = "잘하고 있어! 🌷<br>선행사가 사람인지 사물인지 다시 확인해 보자!";
+  } else {
+    message = "괜찮아! 💗<br>위의 문법 설명을 다시 읽고 도전해 보자!";
+  }
+
+  $("resultMessage").innerHTML = message;
+}
+
+function restart() {
+  current = 0;
+  score = 0;
+  $("result").style.display = "none";
+  $("quiz").style.display = "block";
+  renderQuestion();
+  $("quiz").scrollIntoView({behavior:"smooth"});
+}
+
+renderQuestion();
+</script>
+</body>
+</html>
+
